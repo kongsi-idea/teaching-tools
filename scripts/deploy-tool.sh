@@ -10,6 +10,7 @@ dir="$root/$slug"
 [ -d "$dir" ] || dir="$HOME/Documents/my-projects/$slug"
 [ -d "$dir" ] || { [ "$slug" = "tahun1to6-drone" ] && dir="$HOME/Documents/my-projects/drone-soccer"; }   # drone 的资料夹名不同
 [ -d "$dir" ] || { echo "找不到 $slug 的资料夹"; exit 1; }
+node "$root/scripts/check-chinese.mjs" "$dir" || exit $?
 cd "$dir"
 grep -q 'track-use.js' index.html || { echo "❌ index.html 缺 track-use.js（使用次数统计），先补上再部署"; exit 1; }
 if [ -n "$(git status --porcelain)" ]; then echo "⚠️ 有未提交的改动（会一起被部署）："; git status --short | head -8; fi
